@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nandini 💗</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #c9efff, #ffd6ec);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Falling tulips */
+  .tulip {
+    position: absolute;
+    top: -10%;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #ffb6d9, #ff7eb9);
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(-10%) rotate(0deg); opacity:1;}
+    100% {transform: translateY(110vh) rotate(360deg); opacity:0.3;}
+  }
+
+  /* Message box */
+  .message-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 40px 60px;
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -55%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    color: #ff80bf;
+    text-shadow: 0 0 10px #ffd6ec;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #444;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* Buttons */
+  .buttons {
+    margin-top: 20px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #ffb6d9, #ffd6ec);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    margin: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 182, 217, 0.5);
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(255, 182, 217, 0.8);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff7eb9;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% {transform: translateY(0) rotate(0deg);}
+    50% {transform: translateY(-20px) rotate(20deg);}
+  }
+</style>
+</head>
+<body>
+
+<div class="message-box">
+  <h1>Heyy Nandini 💙</h1>
+  <p>This website is just to make you smile because<br>
+  “Tu ik vaari hass tan de Mereya dukhan ne mukk jaana” 💐<br><br>
+  It has lots of love and hard work too! Just wanna say —<br>
+  other people’s opinions don’t matter at all.<br>
+  What matters is *you*, and yeah... ilysm 🎀🩵</p>
+
+  <div class="buttons">
+  <button onclick="forYou()">💖 For You</button>
+  <button onclick="loveBurst()">🌸 Made With Love</button>
+  <button onclick="hugBurst()">🤗 Hug</button> <!-- New Hug button -->
+</div>
+
+<script>
+  // Falling tulips
+  const colors = ['#ff9ecf', '#ffc8dd', '#ffb6d9', '#fdbcd9', '#ffe3f4'];
+  for (let i = 0; i < 20; i++) {
+    let tulip = document.createElement('div');
+    tulip.classList.add('tulip');
+    tulip.style.left = Math.random() * 100 + 'vw';
+    tulip.style.animationDuration = 4 + Math.random() * 4 + 's';
+    tulip.style.background = `radial-gradient(circle at 30% 30%, ${colors[Math.floor(Math.random()*colors.length)]}, #ff7eb9)`;
+    document.body.appendChild(tulip);
+  }
+
+  // Floating hearts
+  for (let i = 0; i < 8; i++) {
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+  }
+
+  // Button functions
+  function forYou() {
+    alert("You’re the reason this page exists 💞");
+  }
+
+  function loveBurst() {
+    for (let i = 0; i < 15; i++) {
+      let heart = document.createElement('div');
+      heart.innerHTML = '💗';
+      heart.style.position = 'absolute';
+      heart.style.left = (50 + Math.random() * 20 - 10) + '%';
+      heart.style.top = (50 + Math.random() * 20 - 10) + '%';
+      heart.style.fontSize = '20px';
+      heart.style.opacity = 1;
+      heart.style.transition = 'all 2s ease';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.style.transform = `translateY(-100px) scale(${Math.random()*2})`;
+        heart.style.opacity = 0;
+      }, 100);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  }
+</script>
+
+</body>
+</html>
